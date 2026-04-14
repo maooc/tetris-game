@@ -268,10 +268,20 @@
                 if (!this.checkCollision(this.currentPiece.x, this.currentPiece.y, rotated)) {
                     this.currentPiece.shape = rotated;
                 } else {
-                    const kicks = [-1, 1, -2, 2];
+                    const kicks = [
+                        { dx: -1, dy: 0 },
+                        { dx: 1, dy: 0 },
+                        { dx: 0, dy: -1 },
+                        { dx: -1, dy: -1 },
+                        { dx: 1, dy: -1 },
+                        { dx: -2, dy: 0 },
+                        { dx: 2, dy: 0 },
+                        { dx: 0, dy: -2 }
+                    ];
                     for (const kick of kicks) {
-                        if (!this.checkCollision(this.currentPiece.x + kick, this.currentPiece.y, rotated)) {
-                            this.currentPiece.x += kick;
+                        if (!this.checkCollision(this.currentPiece.x + kick.dx, this.currentPiece.y + kick.dy, rotated)) {
+                            this.currentPiece.x += kick.dx;
+                            this.currentPiece.y += kick.dy;
                             this.currentPiece.shape = rotated;
                             break;
                         }
@@ -289,10 +299,12 @@
             }
 
             hardDrop() {
+                let dropDistance = 0;
                 while (this.movePiece(0, 1)) {
-                    this.score += 2;
+                    dropDistance++;
                 }
                 this.lockPiece();
+                this.score += dropDistance * 2;
             }
 
             lockPiece() {
